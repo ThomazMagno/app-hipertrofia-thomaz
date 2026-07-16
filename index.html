@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111111">
+<title>Hipertrofia Thomaz — Fase 1</title>
+<link rel="manifest" href="manifest.json">
+<style>
+:root{--bg:#0d0d0f;--card:#18181c;--muted:#aaa;--accent:#ff7a00;--ok:#2ecc71;--line:#303036}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:#fff}
+header{padding:22px 18px;background:linear-gradient(135deg,#111,#242424);border-bottom:3px solid var(--accent)}
+h1{margin:0;font-size:25px}.sub{color:var(--muted);margin-top:5px}
+main{max-width:760px;margin:auto;padding:16px}
+.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.badge{background:var(--card);padding:12px;border-radius:12px;text-align:center;border:1px solid var(--line)}
+.badge strong{display:block;color:var(--accent);font-size:18px}
+.exercise{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin:14px 0}
+.exercise.done{border-color:var(--ok)}
+.exercise video{width:100%;display:block;background:#000;max-height:420px}
+.content{padding:15px}
+.row{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+h2{font-size:20px;margin:0 0 5px}.tag{background:#2b2b30;padding:6px 9px;border-radius:999px;color:#ddd;font-size:12px}
+.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:13px 0}
+.meta div{background:#222227;padding:10px;border-radius:9px;text-align:center;font-size:12px}
+.meta b{display:block;font-size:15px;color:var(--accent);margin-top:3px}
+label{display:block;color:#ccc;font-size:13px;margin-bottom:5px}
+input{width:100%;padding:11px;border-radius:9px;border:1px solid #444;background:#111;color:#fff;font-size:16px}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+button{border:0;border-radius:10px;padding:12px;font-weight:bold;font-size:14px;cursor:pointer}
+.complete{background:var(--accent);color:#111}.timer{background:#34343a;color:#fff}
+.note{color:#bbb;font-size:13px;line-height:1.45;margin-top:12px}
+.warning{background:#3a2a12;border:1px solid #8f5a11;color:#ffd39c;padding:12px;border-radius:10px;margin-top:10px;font-size:13px}
+.timerbox{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#fff;color:#111;padding:12px 18px;border-radius:14px;box-shadow:0 10px 35px #0008;font-weight:bold;display:none;z-index:10}
+footer{text-align:center;color:#888;padding:25px 10px;font-size:12px}
+@media(max-width:520px){.summary{grid-template-columns:1fr 1fr}.meta{grid-template-columns:1fr 1fr}.controls{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Projeto Hipertrofia Thomaz</h1>
+  <div class="sub">Fase 1 • Peito e tríceps • Treino inicial</div>
+</header>
+<main>
+  <section class="summary">
+    <div class="badge"><strong id="doneCount">0/3</strong>concluídos</div>
+    <div class="badge"><strong>60–90s</strong>descanso</div>
+    <div class="badge"><strong>8 semanas</strong>fase inicial</div>
+  </section>
+
+  <section class="exercise" data-id="supino">
+    <video controls playsinline preload="metadata" src="videos/supino-reto.mp4"></video>
+    <div class="content">
+      <div class="row"><div><h2>1. Supino reto com barra</h2><span class="tag">Peito • tríceps • ombros</span></div></div>
+      <div class="meta"><div>Séries<b>4</b></div><div>Repetições<b>8–12</b></div><div>Descanso<b>90 s</b></div></div>
+      <label>Carga utilizada (kg)</label><input type="number" min="0" step="1" data-weight placeholder="Ex.: 20">
+      <p class="note">Pés firmes no chão, ombros apoiados e descida controlada. Nas primeiras sessões, use carga leve e evite treinar sozinho com a barra pesada.</p>
+      <div class="controls"><button class="complete">Marcar como concluído</button><button class="timer" data-seconds="90">Iniciar descanso</button></div>
+    </div>
+  </section>
+
+  <section class="exercise" data-id="peck">
+    <video controls playsinline preload="metadata" src="videos/peck-deck.mp4"></video>
+    <div class="content">
+      <div class="row"><div><h2>2. Peck deck / voador</h2><span class="tag">Peitoral</span></div></div>
+      <div class="meta"><div>Séries<b>3</b></div><div>Repetições<b>10–12</b></div><div>Descanso<b>60–75 s</b></div></div>
+      <label>Carga utilizada (kg)</label><input type="number" min="0" step="1" data-weight placeholder="Ex.: 15">
+      <p class="note">Mantenha o peito aberto, os ombros para trás e feche os braços sem bater os pesos.</p>
+      <div class="controls"><button class="complete">Marcar como concluído</button><button class="timer" data-seconds="75">Iniciar descanso</button></div>
+    </div>
+  </section>
+
+  <section class="exercise" data-id="ex3">
+    <video controls playsinline preload="metadata" src="videos/exercicio-3-revisar.mp4"></video>
+    <div class="content">
+      <div class="row"><div><h2>3. Exercício de braço — revisão necessária</h2><span class="tag">Confirmar movimento</span></div></div>
+      <div class="warning">O vídeo parece mostrar uma flexão de cotovelo semelhante à rosca na polia, apesar da legenda mencionar tríceps. Antes de usá-lo como demonstração de “tríceps na polia”, confirme ou refaça o movimento.</div>
+      <div class="meta"><div>Séries<b>3</b></div><div>Repetições<b>10–12</b></div><div>Descanso<b>60 s</b></div></div>
+      <label>Carga utilizada (kg)</label><input type="number" min="0" step="1" data-weight placeholder="Ex.: 10">
+      <div class="controls"><button class="complete">Marcar como concluído</button><button class="timer" data-seconds="60">Iniciar descanso</button></div>
+    </div>
+  </section>
+</main>
+<div class="timerbox" id="timerbox">Descanso: <span id="countdown">00:00</span></div>
+<footer>Se houver dor aguda, tontura ou mal-estar, interrompa o treino.</footer>
+<script>
+const key='hipertrofia-thomaz-v1';
+const state=JSON.parse(localStorage.getItem(key)||'{}');
+const cards=[...document.querySelectorAll('.exercise')];
+function save(){
+  const data={};
+  cards.forEach(c=>data[c.dataset.id]={
+    done:c.classList.contains('done'),
+    weight:c.querySelector('[data-weight]').value
+  });
+  localStorage.setItem(key,JSON.stringify(data)); updateCount();
+}
+function updateCount(){
+  document.getElementById('doneCount').textContent=
+    cards.filter(c=>c.classList.contains('done')).length+'/3';
+}
+cards.forEach(c=>{
+  const s=state[c.dataset.id]||{};
+  if(s.done)c.classList.add('done');
+  c.querySelector('[data-weight]').value=s.weight||'';
+  const btn=c.querySelector('.complete');
+  const refresh=()=>btn.textContent=c.classList.contains('done')?'Concluído ✓':'Marcar como concluído';
+  refresh();
+  btn.onclick=()=>{c.classList.toggle('done');refresh();save()};
+  c.querySelector('[data-weight]').addEventListener('input',save);
+});
+let interval;
+document.querySelectorAll('.timer').forEach(b=>b.onclick=()=>{
+  clearInterval(interval);
+  let sec=Number(b.dataset.seconds), box=document.getElementById('timerbox'), out=document.getElementById('countdown');
+  box.style.display='block';
+  const render=()=>{out.textContent=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0')};
+  render();
+  interval=setInterval(()=>{sec--;render();if(sec<=0){clearInterval(interval);box.textContent='Descanso concluído ✓';setTimeout(()=>box.style.display='none',2500)}},1000);
+});
+updateCount();
+if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>

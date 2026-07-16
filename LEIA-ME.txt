@@ -1,0 +1,1 @@
+Abra index.html no navegador. Para funcionar como app instalável e offline, publique a pasta em um serviço HTTPS, como Vercel, Netlify ou GitHub Pages.
